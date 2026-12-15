@@ -907,7 +907,8 @@ def _extract_rich_media_content(content_tag: Tag, result: ArticleResult) -> None
     if soup.find("mp-pay-preview-filter") is not None:
         result.article_is_paid = True
     has_video = soup.select_one(
-        'mp-common-videosnap[data-type="video"], iframe.video_iframe, iframe.wx_video_iframe'
+        'mp-common-videosnap[data-type="video"], mpvideosnap[data-type="video"], '
+        'iframe.video_iframe, iframe.wx_video_iframe'
     ) is not None
 
     # 红包封面只输出查看提示，整个组件的预览图和领取信息不进入正文。

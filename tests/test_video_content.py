@@ -12,6 +12,12 @@ _CARD = (
     'data-desc="视频描述" data-url="https://example.com/cover.jpg">'
     '</mp-common-videosnap>'
 )
+_LEGACY_CARD = (
+    '<section class="channels_iframe_wrp">'
+    '<mpvideosnap data-pluginname="videosnap" data-type="video" '
+    'data-desc="视频描述" data-url="https://example.com/video.mp4"></mpvideosnap>'
+    '</section>'
+)
 _IFRAME = (
     '<iframe class="video_iframe rich_pages wx_video_iframe" data-mpvid="wxv_123" '
     'data-src="https://mp.weixin.qq.com/mp/readtemplate?t=pages/video_player_tmpl'
@@ -39,7 +45,7 @@ def _html(body: str, metadata: str = _METADATA) -> str:
 
 
 @pytest.mark.parametrize("metadata", [_METADATA, ""])
-@pytest.mark.parametrize("video", [_CARD, _IFRAME])
+@pytest.mark.parametrize("video", [_CARD, _LEGACY_CARD, _IFRAME])
 def test_video_only_body_gets_one_sentence_and_still_requires_metadata(
     metadata: str, video: str,
 ) -> None:
@@ -59,7 +65,7 @@ def test_video_only_body_gets_one_sentence_and_still_requires_metadata(
     '<p>实际文字正文</p>',
     '<img data-src="https://example.com/body.jpg">',
 ])
-@pytest.mark.parametrize("video", [_CARD, _IFRAME])
+@pytest.mark.parametrize("video", [_CARD, _LEGACY_CARD, _IFRAME])
 def test_video_with_other_content_keeps_existing_markdown(body: str, video: str) -> None:
     result = _parse_html(_URL, _html(body + video))
 
@@ -76,6 +82,7 @@ def test_video_with_other_content_keeps_existing_markdown(body: str, video: str)
 @pytest.mark.parametrize("body", [
     "",
     _CARD.replace('data-type="video"', 'data-type="image"'),
+    _LEGACY_CARD.replace('data-type="video"', 'data-type="image"'),
     '<iframe src="https://example.com/unrelated"></iframe>',
 ])
 def test_empty_or_non_video_body_does_not_get_video_notice(body: str) -> None:

@@ -19,8 +19,9 @@ TEST_URLS = [
     # 转载页面的静态附言及脚本正文。
     "https://mp.weixin.qq.com/s/Pq-JkEjhoIlLvTMzWKVtOw",
     "https://mp.weixin.qq.com/s/X51M6PfionI6UpX4zsG78Q",
-    # 视频号卡片和微信视频 iframe 的纯视频正文。
+    # 新旧版视频号卡片和微信视频 iframe 的纯视频正文。
     "https://mp.weixin.qq.com/s/wAyM7yYKDfTH21-XpS9agQ",
+    "https://mp.weixin.qq.com/s/7upmefGd5B9YejQ1Oh9tvw",
     "https://mp.weixin.qq.com/s/a7P56VOipWNB0UyNaVOZYQ",
     # 付费受限正文。
     "https://mp.weixin.qq.com/s/n2q09-I95zwggfbXKAmbuQ",
